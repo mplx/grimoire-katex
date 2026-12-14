@@ -13,9 +13,9 @@ title = "Maths"
 description = "Display and inline maths, typeset as MathML while the book is built."
 authors = ["mplx"]
 language = "en"
+src = "docs"
 
 [build]
-src = "docs"
 out = "site"
 
 [pdf]
