@@ -11,6 +11,7 @@ Grimoire's container image.
 
 ## What it needs
 
+- **Jennifer 0.29.0 or later**, the floor of the plugin kit it carries.
 - **Grimoire 0.5.0 or later.** The plugin uses the `mathml` feature of the
   plugin contract (api 1), which says the EPUB, the printable book and the
   search index know what to do with MathML, and refuses an older Grimoire,
@@ -154,22 +155,26 @@ grimoire: preprocessor katex: exited 1: grimoire-katex: guide/sums.md:3: KaTeX p
 bin/grimoire-katex       the launcher: read stdin, run the module, exit its status
 src/katex.j              the module: the syntax, the katex command line, the MathML
 src/katex_test.j         its tests
-src/pluginkit.j          a copy of Grimoire's plugin kit
+src/pluginkit.j          a copy of Grimoire's plugin kit (below)
+src/pluginwork.j         its concurrent half, copied with it
 tests/fake-katex         a stand-in katex the tests drive through `program`
 examples/book/           a book with display and inline maths and every edition enabled
 ```
 
-The plugin is built on Grimoire's plugin kit. `src/pluginkit.j` is a copy of
-Grimoire's `src/pluginkit.j` (Grimoire 0.5.0 or later), imported as
-`./pluginkit.j`; it is not edited here. The kit gives the request and reply
-handling, the CommonMark fence scanner, settings and the concurrent typesetting.
-`scripts/sync-kit.sh` refreshes the copy from a Grimoire checkout beside this one
-(or `$GRIMOIRE_SRC`), and `scripts/test.sh` warns when the two differ.
+The plugin is built on Grimoire's plugin kit: `src/pluginkit.j` (the request
+and reply handling, the CommonMark fence scanner, settings) and
+`src/pluginwork.j` (the concurrent typesetting) are copies of the two files of
+a Grimoire release, currently 0.8.0, imported as `./pluginkit.j` and
+`./pluginwork.j`; they are not edited here. `scripts/sync-kit.sh` refreshes
+both from the newest tag of the Grimoire checkout at
+`../../apps/grimoire` (or `$GRIMOIRE_SRC`, or the tag `$GRIMOIRE_REF` names) and says when the kit's
+interpreter floor differs from `deck.toml`'s; `scripts/test.sh` warns when the
+copies differ from that tag.
 
 ```sh
 scripts/sync-kit.sh                                                # refresh the kit copy
 scripts/test.sh                                                    # fmt, lint, tests
-GRIMOIRE="$PWD/../grimoire/bin/grimoire" scripts/check-example.sh  # the example, end to end
+GRIMOIRE="$PWD/../../apps/grimoire/bin/grimoire" scripts/check-example.sh  # the example, end to end
 ```
 
 The tests run against the fake katex, and against the real `katex` when it is

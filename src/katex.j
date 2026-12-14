@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # SPDX-FileCopyrightText: Copyright (C) 2026 mplx <mplx@jennifer-lang.dev>
-# pragma-jennifer-version: >=0.27.0
+# pragma-jennifer-version: >=0.29.0
 # pragma-jennifer-capability: exec
 
 /**
@@ -39,6 +39,7 @@ use regex;
 use encoding;
 
 import "./pluginkit.j" as kit;
+import "./pluginwork.j" as pw;
 
 # Caps, in bytes: one formula's TeX, and the MathML KaTeX writes for it. A
 # formula is a line or a few; one far beyond either is a mistake or an attack,
@@ -764,7 +765,7 @@ export func replyFor(req as json.Value) {
                 ',"line":' + convert.toString($f.line) + '}');
         }
     }
-    def results as list of string init kit.work($s.jobs, typeset, contextOf($s), $items);
+    def results as list of string init pw.work($s.jobs, typeset, contextOf($s), $items);
     def done as map of string to string;
     for (def k in 0..len($keys)) {
         $done[$keys[$k]] = $results[$k];
