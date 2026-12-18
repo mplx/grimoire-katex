@@ -1,5 +1,12 @@
 # grimoire-katex
 
+> **Superseded** by the [shared-plugins](https://github.com/jennifer-language/shared-plugins)
+> repository, where this plugin is now `src/katex.j` of the `@jennifer/plugins`
+> deck. It ships with Grimoire and Cantrip: a `[preprocessor.katex]` table needs
+> no `command` and nothing from this repository. Its settings are in
+> [Grimoire's manual](https://grimoire.jennifer-lang.dev/docs/plugins.html#grimoire-katex).
+> This repository is no longer developed and will be archived.
+
 A [Grimoire](https://github.com/jennifer-language/grimoire) preprocessor that
 typesets TeX maths as MathML while the book is built, using the `katex` command
 line. Nothing is shipped to the reader: no stylesheet, no fonts, no script.
